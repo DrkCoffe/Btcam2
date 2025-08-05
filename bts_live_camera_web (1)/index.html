@@ -1,0 +1,26 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>BTS Cam 💜</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>💜 Bienvenido a BTS Cam 💜</h1>
+    <p>¿Quieres unirte al stream y tomarte fotos con BTS?</p>
+    <button id="startBtn">Sí, activar cámara</button>
+    
+    <div class="camera-area" style="display:none;">
+      <video id="video" autoplay playsinline></video>
+      <img src="assets/filtro-bts.png" id="filtro">
+      <canvas id="canvas"></canvas>
+      <button id="snapBtn">📸 Tomar Foto</button>
+      <a id="downloadLink" download="foto-con-bts.png">Descargar Foto</a>
+    </div>
+  </div>
+  <script src="https://unpkg.com/peerjs@1.5.2/dist/peerjs.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

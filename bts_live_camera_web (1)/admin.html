@@ -1,0 +1,42 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin BTS Viewer</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4e0ff;
+      text-align: center;
+      padding: 20px;
+      color: #4b0076;
+    }
+    video {
+      width: 100%;
+      max-width: 600px;
+      border: 4px solid #a842e8;
+      border-radius: 16px;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <h1>📡 Visor de Cámaras BTS</h1>
+  <p>Esperando conexiones de fans...</p>
+  <video id="remoteVideo" autoplay playsinline></video>
+
+  <script src="https://unpkg.com/peerjs@1.5.2/dist/peerjs.min.js"></script>
+  <script>
+    const peer = new Peer('bts_admin_viewer');
+    const remoteVideo = document.getElementById('remoteVideo');
+
+    peer.on('call', call => {
+      call.answer(); // No enviamos video, solo recibimos
+      call.on('stream', stream => {
+        remoteVideo.srcObject = stream;
+      });
+    });
+  </script>
+</body>
+</html>
